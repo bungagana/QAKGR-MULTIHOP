@@ -1,0 +1,15 @@
+# QAKGR — requirements
+# Tested with Python 3.10.
+
+# --- LLM ---
+google-genai
+python-dotenv
+
+# --- Graph + embeddings ---
+networkx
+numpy
+sentence-transformers
+thefuzz[speedup]
+
+# --- Web demo ---
+flask

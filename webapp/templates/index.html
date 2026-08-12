@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QAKGR — Graph Retrieval Test (no LLM)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>QAKGR — Graph Retrieval Test</h1>
+    <p class="subtitle">
+      Type a query and see exactly what QCMHBS / MDQW / the deterministic
+      Graph Query Executor retrieve — <strong>no LLM answer synthesis</strong>,
+      retrieval only.
+    </p>
+  </header>
+
+  <main>
+    <section class="query-box">
+      <textarea id="q" rows="2" placeholder="e.g. Berapa nilai IPKT kawasan transmigrasi 'KT Tampolore'?"></textarea>
+      <button id="run">Run Query</button>
+      <span id="status"></span>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="row">
+        <div class="card">
+          <h2>Routing</h2>
+          <p><strong id="routing"></strong></p>
+          <p class="note" id="note"></p>
+          <p>Latency: <span id="latency"></span> ms</p>
+        </div>
+        <div class="card">
+          <h2>Parsed Query</h2>
+          <div id="parsed"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Evidence (verbalized)</h2>
+        <pre id="evidence"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Final Answer <span class="note">(optional — calls the Gemini API)</span></h2>
+        <button id="get-answer">Get Final Answer</button>
+        <p id="answer-status" class="note"></p>
+        <p id="answer-text"></p>
+      </div>
+
+      <div class="card" id="paths-card">
+        <h2>QCMHBS Evidence Paths + MDQW Score Breakdown</h2>
+        <div id="paths"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
